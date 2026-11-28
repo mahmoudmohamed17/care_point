@@ -7,6 +7,7 @@ import '../../../core/utils/app_strings.dart';
 import '../../../core/widgets/custom_text_field.dart';
 import 'widgets/home_app_bar.dart';
 import 'widgets/specialties_list.dart';
+import 'widgets/top_doctors_list.dart';
 import 'widgets/upcoming_appointments.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -35,6 +36,8 @@ class HomeScreen extends StatelessWidget {
               const SpecialtiesList(),
               24.verticalSpace,
               const UpcomingAppointments(),
+              24.verticalSpace,
+              const TopDoctorsList(),
             ],
           ),
         ),

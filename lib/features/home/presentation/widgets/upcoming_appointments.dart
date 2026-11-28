@@ -18,7 +18,7 @@ class UpcomingAppointments extends StatefulWidget {
 }
 
 class _UpcomingAppointmentsState extends State<UpcomingAppointments> {
-  final List<Widget> _items = List.generate(1, (_) => const _AppointmentItem());
+  final List<Widget> _items = List.generate(5, (_) => const _AppointmentItem());
   final ValueNotifier<int> _currentIndex = ValueNotifier(0);
 
   @override
@@ -44,9 +44,8 @@ class _UpcomingAppointmentsState extends State<UpcomingAppointments> {
           options: CarouselOptions(
             height: 120.h,
             onPageChanged: (index, reason) => _currentIndex.value = index,
-            viewportFraction: 0.90,
+            viewportFraction: 1,
             clipBehavior: Clip.none,
-            autoPlay: true,
             autoPlayInterval: const Duration(seconds: 3),
             enlargeCenterPage: true,
           ),
@@ -58,12 +57,13 @@ class _UpcomingAppointmentsState extends State<UpcomingAppointments> {
               return AnimatedSmoothIndicator(
                 activeIndex: index,
                 count: _items.length,
-                effect: ExpandingDotsEffect(
+                effect: ScrollingDotsEffect(
                   dotHeight: 10.h,
                   dotWidth: 10.w,
                   activeDotColor: context.colorScheme.onPrimaryContainer,
                   dotColor: context.colorScheme.outlineVariant,
                   spacing: 8,
+                  fixedCenter: true,
                 ),
               );
             },

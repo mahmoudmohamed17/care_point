@@ -105,8 +105,8 @@ extension ContextExtension on BuildContext {
 
 extension LocaleContext on BuildContext {
   void cycleLocale() {
-    final locales = supportedLocales;
-    final nextIndex = (locales.indexOf(locale) + 1) % locales.length;
+    final List<Locale> locales = supportedLocales;
+    final int nextIndex = (locales.indexOf(locale) + 1) % locales.length;
     setLocale(locales[nextIndex]);
   }
 
@@ -125,8 +125,17 @@ extension DateFormatter on DateTime {
     return DateFormat.MMMEd(locale).add_jm().format(toLocal());
   }
 
-  /// Use this if you want the timezone shown too
-  String timeWithDateAndZone({String? locale}) {
-    return DateFormat.MMMEd(locale).add_jmz().format(toLocal());
+  String day({String? locale}) {
+    return DateFormat.d(locale).format(this);
+  }
+
+  /// e.g. "JUN", "OCT"
+  String month({String? locale}) {
+    return DateFormat.MMM(locale).format(this);
+  }
+
+  /// e.g. "10:30 AM"
+  String timeWithPeriod({String? locale}) {
+    return DateFormat('hh:mm a', locale).format(this);
   }
 }

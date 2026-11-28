@@ -9,6 +9,7 @@ class AppImages {
   static const String onboardingBooking = '$_path/onboarding-booking.svg';
   static const String onboardingDoctor = '$_path/onboarding-doctor.svg';
   static const String onboardinNotifications = '$_path/onboarding-notifications.svg';
+  static const String doctor = '$_path/doctor.png';
 }
 
 class AppIcons {

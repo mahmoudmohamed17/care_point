@@ -7,14 +7,16 @@ class IconTile extends StatefulWidget {
   final double radius;
   final double padding;
   final VoidCallback? onTap;
+  final bool animate;
 
-  const new({
+  const IconTile({
     super.key,
     required this.icon,
     this.backgroundColor,
     this.radius = 16,
     this.padding = 16,
     this.onTap,
+    this.animate = true,
   });
 
   @override
@@ -49,28 +51,37 @@ class _IconTileState extends State<IconTile> with SingleTickerProviderStateMixin
   }
 
   void _handleTap() {
-    _controller.forward(from: 0); // restarts if tapped again mid-animation
+    if (widget.animate) _controller.forward(from: 0);
     widget.onTap?.call();
+  }
+
+  Widget _buildTile() {
+    return Container(
+      decoration: BoxDecoration(
+        color: widget.backgroundColor,
+        borderRadius: BorderRadius.circular(widget.radius.r),
+      ),
+      padding: EdgeInsets.all(widget.padding.w),
+      child: widget.icon,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: _handleTap,
-      child: AnimatedBuilder(
-        animation: _scale,
-        builder: (context, child) {
-          return Transform.scale(scale: _scale.value, child: child);
-        },
-        child: Container(
-          decoration: BoxDecoration(
-            color: widget.backgroundColor,
-            borderRadius: BorderRadius.circular(widget.radius.r),
-          ),
-          padding: EdgeInsets.all(widget.padding.w),
-          child: widget.icon,
-        ),
-      ),
+      child: widget.animate
+          ? AnimatedBuilder(
+              animation: _scale,
+              builder: (context, child) {
+                return Transform.scale(
+                  scale: _scale.value,
+                  child: child,
+                );
+              },
+              child: _buildTile(),
+            )
+          : _buildTile(),
     );
   }
 }
