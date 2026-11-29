@@ -17,7 +17,7 @@ class AppFlowCubit extends HydratedCubit<AppFlowState> {
       case AppFlowState.onboarding:
         return AppRoutes.onboarding;
       case AppFlowState.mainShell:
-        return AppRoutes.home;
+        return AppRoutes.mainShell;
     }
   }
 
