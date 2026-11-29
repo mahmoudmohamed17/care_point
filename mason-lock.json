@@ -2,6 +2,9 @@
     "bricks": {
         "core_files": {
             "path": "E:/mason/core_files"
+        },
+        "config_files": {
+            "path": "E:/mason/config_files"
         }
     }
 }

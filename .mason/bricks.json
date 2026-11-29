@@ -1,1 +1,4 @@
-{"config_files": "E:/mason/config_files"}
+{
+    "core_files": "E:/mason/core_files",
+    "config_files": "E:/mason/config_files"
+}
