@@ -24,8 +24,7 @@ migrate_working_dir/
 #.vscode/
 
 # Assets
-assets/env/.env.dev
-assets/env/.env.prod
+assets/env/*.env
 
 # Flutter/Dart/Pub related
 **/doc/api/

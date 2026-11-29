@@ -23,7 +23,6 @@ class HomeScreen extends StatelessWidget {
             children: [
               const HomeAppBar(),
               24.verticalSpace,
-              // TODO: apply an animation when tapping this widget
               CustomTextField(
                 hint: AppStrings.homeSearchHint,
                 prefixIcon: SvgPicture.asset(

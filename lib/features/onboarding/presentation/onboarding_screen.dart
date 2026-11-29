@@ -18,7 +18,7 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerProviderStateMixin {
+class _OnboardingScreenState extends State<OnboardingScreen> {
   late final PageController _controller = PageController();
   final ValueNotifier<int> _currentIndex = ValueNotifier(0);
   final List<PageModel> _items = PageModel.items;
@@ -112,7 +112,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerPr
               child: ValueListenableBuilder(
                 valueListenable: _currentIndex,
                 builder: (context, index, child) {
-                  final isLast = index == _items.length - 1;
+                  final bool isLast = index == _items.length - 1;
+
                   return CustomElevatedButton(
                     width: double.infinity,
                     text: isLast ? AppStrings.onboardingGetStarted : AppStrings.commonNext,

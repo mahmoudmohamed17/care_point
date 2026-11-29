@@ -1,10 +1,9 @@
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider_dots/carousel_slider_dots.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../../core/utils/app_assets.dart';
 import '../../../../core/utils/app_strings.dart';
@@ -19,11 +18,9 @@ class UpcomingAppointments extends StatefulWidget {
 
 class _UpcomingAppointmentsState extends State<UpcomingAppointments> {
   final List<Widget> _items = List.generate(5, (_) => const _AppointmentItem());
-  final ValueNotifier<int> _currentIndex = ValueNotifier(0);
 
   @override
   void dispose() {
-    _currentIndex.dispose();
     super.dispose();
   }
 
@@ -38,35 +35,30 @@ class _UpcomingAppointmentsState extends State<UpcomingAppointments> {
           context.tr(AppStrings.homeUpcomingAppointment),
           style: context.textTheme.titleMedium,
         ),
-        CarouselSlider.builder(
+        SmoothCarousel.builder(
           itemCount: _items.length,
-          itemBuilder: (context, index, _) => _items[index],
+          itemBuilder: (context, index, realIndex) => const _AppointmentItem(),
           options: CarouselOptions(
             height: 120.h,
-            onPageChanged: (index, reason) => _currentIndex.value = index,
-            viewportFraction: 1,
             clipBehavior: Clip.none,
-            autoPlayInterval: const Duration(seconds: 3),
+            viewportFraction: 1,
             enlargeCenterPage: true,
+            autoPlay: true,
+            autoPlayInterval: const Duration(seconds: 3),
           ),
-        ),
-        Center(
-          child: ValueListenableBuilder(
-            valueListenable: _currentIndex,
-            builder: (context, index, child) {
-              return AnimatedSmoothIndicator(
-                activeIndex: index,
-                count: _items.length,
-                effect: ScrollingDotsEffect(
-                  dotHeight: 10.h,
-                  dotWidth: 10.w,
-                  activeDotColor: context.colorScheme.onPrimaryContainer,
-                  dotColor: context.colorScheme.outlineVariant,
-                  spacing: 8,
-                  fixedCenter: true,
-                ),
-              );
-            },
+          indicator: CarouselIndicatorOptions(
+            style: SmoothDotIndicatorStyle(
+              dotHeight: 10.h,
+              dotWidth: 10.w,
+              activeDotHeight: 10.h,
+              activeDotWidth: 10.w,
+              spacing: 8,
+              activeColor: context.colorScheme.onPrimaryContainer,
+              inactiveColor: context.colorScheme.outlineVariant,
+              scrollMode: DotScrollMode.slideWithActive,
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.ease,
+            ),
           ),
         ),
       ],

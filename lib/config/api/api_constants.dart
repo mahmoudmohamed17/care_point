@@ -1,7 +1,7 @@
 import '../app_config.dart';
 
 abstract class ApiConstants {
-  static final String baseUrl = AppConfig.instance.baseUrl;
+  static final String baseUrl = AppConfig.instance.supabaseUrl;
 
   static const String login = '/auth/login';
   static const String register = '/auth/register';

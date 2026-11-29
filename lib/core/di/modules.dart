@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../config/api/api_constants.dart';
 import '../../config/cache/token_storage.dart';
@@ -26,6 +27,9 @@ abstract class Modules {
     TokenStorage tokens,
     @Named(ApiConstants.refreshDio) Dio refresh,
   ) => DioFactory.authorized(tokens, refresh);
+
+  @lazySingleton
+  SupabaseClient get supabaseClient => Supabase.instance.client;
 
   @lazySingleton
   InternetConnection get internetConnection => InternetConnection();

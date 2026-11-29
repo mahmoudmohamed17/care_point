@@ -39,6 +39,8 @@ dependencies:
   flutter_dotenv: ^6.0.2
   dartz: ^0.10.1
   flutter_secure_storage: ^11.2.0
+  supabase_flutter: ^2.18.3
+  carousel_slider_dots: ^1.0.3
 
 dev_dependencies:
   flutter_test:
@@ -57,7 +59,8 @@ flutter:
     - assets/icons/
     - assets/fonts/
     - assets/translations/
-    - assets/env/
+    - assets/env/dev.env
+    - assets/env/prod.env
 
   fonts:
     - family: Cairo

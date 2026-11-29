@@ -1,12 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import '../api/api_constants.dart';
 import '../cache/token_storage.dart';
 import 'auth_interceptor.dart';
 
 abstract class DioFactory {
   static BaseOptions get _options => BaseOptions(
-    baseUrl: 'YOUR_BASE_URL',
+    baseUrl: ApiConstants.baseUrl,
     connectTimeout: const Duration(seconds: 20),
     receiveTimeout: const Duration(seconds: 20),
     headers: {'Accept': 'application/json'},
