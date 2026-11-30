@@ -116,7 +116,11 @@
     "endBeforeStart": "يجب أن يكون وقت الانتهاء بعد وقت البدء",
     "breakOutsideHours": "يجب أن تكون الاستراحة ضمن ساعات العمل",
     "breaksOverlap": "لا يمكن أن تتداخل الاستراحات",
-    "termsRequired": "يجب الموافقة على الشروط للمتابعة"
+    "termsRequired": "يجب الموافقة على الشروط للمتابعة",
+    "specialtyRequired": "اختر تخصصك",
+    "ratingRequired": "اختر تقييمًا",
+    "commentTooLong": "يجب ألا يتجاوز التعليق {max} حرفًا",
+    "invalidLocation": "اختر موقعًا صالحًا على الخريطة"
   },
   "errors": {
     "generic": "حدث خطأ ما. من فضلك حاول مرة أخرى.",
@@ -132,6 +136,12 @@
     "saveFailed": "تعذّر حفظ التغييرات",
     "conflict": "يتعارض هذا الإجراء مع بيانات موجودة",
     "tooManyRequests": "محاولات كثيرة. من فضلك انتظر قليلًا."
+  },
+  "backendErrors": {
+    "onlyPatientsCanBook": "الحجز متاح لحسابات المرضى فقط",
+    "invalidStatus": "لا يمكن تعديل هذا الموعد في حالته الحالية",
+    "invalidStatusTransition": "تغيير الحالة هذا غير مسموح",
+    "appointmentNotStarted": "لا يمكنك إكمال الزيارة أو تسجيل عدم الحضور إلا بعد وقت الموعد"
   },
   "states": {
     "offlineTitle": "أنت غير متصل بالإنترنت",
@@ -238,7 +248,10 @@
     "notificationsDeniedMessage": "فعّل الإشعارات من إعدادات جهازك لتصلك تذكيرات المواعيد.",
     "calendarTitle": "أضف زياراتك إلى التقويم",
     "calendarMessage": "اسمح بالوصول إلى التقويم ليتم حفظ المواعيد فيه.",
-    "calendarDeniedMessage": "الوصول إلى التقويم متوقف. فعّله من إعدادات جهازك."
+    "calendarDeniedMessage": "الوصول إلى التقويم متوقف. فعّله من إعدادات جهازك.",
+    "locationTitle": "أظهر عيادتك على الخريطة",
+    "locationMessage": "اسمح بالوصول إلى الموقع لتحديد موقع عيادتك تلقائيًا.",
+    "locationDeniedMessage": "الوصول إلى الموقع متوقف. فعّله من إعدادات جهازك."
   },
   "home": {
     "greetingMorning": "صباح الخير، {name}",
@@ -292,6 +305,16 @@
       "few": "{} تقييمات",
       "many": "{} تقييمًا",
       "other": "{} تقييم"
+    },
+    "newDoctor": "جديد",
+    "recommendPercent": "{percent}% يوصون به",
+    "patientsServed": {
+      "zero": "لا يوجد مرضى بعد",
+      "one": "تم الكشف على مريض واحد",
+      "two": "تم الكشف على مريضين",
+      "few": "تم الكشف على {} مرضى",
+      "many": "تم الكشف على {} مريضًا",
+      "other": "تم الكشف على {} مريض"
     }
   },
   "doctorProfile": {
@@ -301,6 +324,7 @@
     "rating": "التقييم",
     "reviews": "التقييمات",
     "patients": "المرضى",
+    "recommend": "التوصية",
     "clinic": "العيادة",
     "clinicAddress": "عنوان العيادة",
     "workingHours": "ساعات العمل",
@@ -310,6 +334,54 @@
     "availableSlotsToday": "المواعيد المتاحة اليوم",
     "noSlotsToday": "لا توجد مواعيد متاحة اليوم",
     "doctorUnavailable": "هذا الطبيب غير متاح حاليًا"
+  },
+  "specialties": {
+    "title": "التخصصات",
+    "searchHint": "ابحث عن تخصص",
+    "select": "اختر التخصص",
+    "noResultsTitle": "لم يتم العثور على تخصصات",
+    "noResultsMessage": "جرّب كلمات بحث أخرى.",
+    "loadFailed": "تعذّر تحميل التخصصات",
+    "notSet": "لم يتم اختيار تخصص"
+  },
+  "clinic": {
+    "title": "بيانات العيادة",
+    "name": "اسم العيادة",
+    "nameHint": "مثال: عيادة الشفاء",
+    "address": "عنوان العيادة",
+    "addressHint": "الشارع، المنطقة، المدينة",
+    "location": "موقع العيادة",
+    "pickOnMap": "حدد الموقع على الخريطة",
+    "useCurrentLocation": "استخدم موقعي الحالي",
+    "locationSelected": "تم تحديد الموقع",
+    "changeLocation": "تغيير الموقع",
+    "removeLocation": "إزالة الموقع",
+    "notSet": "لم تتم إضافة بيانات العيادة بعد",
+    "locationUnavailable": "موقع العيادة غير متاح",
+    "mapsOpenFailed": "تعذّر فتح الخرائط"
+  },
+  "reviews": {
+    "title": "قيّم زيارتك",
+    "subtitle": "كيف كانت زيارتك مع {doctor}؟",
+    "tapToRate": "اضغط على نجمة للتقييم",
+    "rating1": "سيئ جدًا",
+    "rating2": "سيئ",
+    "rating3": "مقبول",
+    "rating4": "جيد",
+    "rating5": "ممتاز",
+    "commentLabel": "تعليقك",
+    "commentHint": "شاركنا تجربتك (اختياري)",
+    "submit": "إرسال التقييم",
+    "submitting": "جارٍ الإرسال...",
+    "success": "شكرًا على تقييمك",
+    "failed": "تعذّر إرسال تقييمك",
+    "rateVisit": "قيّم هذه الزيارة",
+    "alreadyReviewed": "لقد قيّمت هذه الزيارة بالفعل",
+    "notCompleted": "يمكنك تقييم الزيارة بعد اكتمالها",
+    "patientReviews": "تقييمات المرضى",
+    "verifiedPatient": "مريض موثّق",
+    "noReviewsTitle": "لا توجد تقييمات بعد",
+    "noReviewsMessage": "ستظهر هنا تقييمات المرضى."
   },
   "booking": {
     "selectDateTime": "اختر التاريخ والوقت",
@@ -424,6 +496,7 @@
     "conflictPatient": "لديك موعد آخر في ذلك الوقت.",
     "notAllowed": "لم يعد بالإمكان إعادة جدولة هذا الموعد",
     "windowWarning": "إعادة الجدولة متاحة قبل الزيارة بـ {hours} ساعة على الأقل.",
+    "pendingReconfirmation": "سيحتاج الطبيب إلى تأكيد الوقت الجديد.",
     "proposedByDoctor": "اقترح {doctor} وقتًا جديدًا",
     "acceptProposal": "قبول الوقت الجديد",
     "declineProposal": "رفض"
@@ -479,6 +552,8 @@
     "patientRescheduledBody": "نقل {patient} الموعد إلى {date} في {time}.",
     "adminCancelledBody": "ألغت العيادة موعدك يوم {date}.",
     "reassignedBody": "تم نقل موعدك إلى {doctor}.",
+    "reviewRequestTitle": "كيف كانت زيارتك؟",
+    "reviewRequestBody": "قيّم زيارتك مع {doctor}.",
     "in24Hours": "غدًا",
     "in1Hour": "بعد ساعة",
     "channelName": "تنبيهات المواعيد",
@@ -574,6 +649,14 @@
     "saveFailed": "تعذّر حفظ أوقات العمل",
     "conflictsWithAppointments": "تتعارض بعض المواعيد الحالية مع هذه التغييرات.",
     "viewConflicts": "عرض المواعيد المتعارضة"
+  },
+  "doctorEdit": {
+    "title": "تعديل ملف الطبيب",
+    "professionalInfo": "المعلومات المهنية",
+    "saved": "تم حفظ الملف",
+    "saveFailed": "تعذّر حفظ ملفك",
+    "incompleteTitle": "أكمل ملفك",
+    "incompleteMessage": "اختر تخصصك وأضف بيانات عيادتك ليتمكن المرضى من العثور عليك وحجز موعد معك."
   },
   "requests": {
     "title": "طلبات المواعيد",

@@ -7,6 +7,7 @@
 ///
 /// Generated from assets/translations/en.json and ar.json.
 /// Keep the three files in sync when adding keys.
+/// The helper block at the bottom is hand-written (backend code -> key mapping).
 abstract final class AppStrings {
   // --- app ---
   static const String appName = 'app.name';
@@ -105,6 +106,10 @@ abstract final class AppStrings {
   static const String validationBreakOutsideHours = 'validation.breakOutsideHours';
   static const String validationBreaksOverlap = 'validation.breaksOverlap';
   static const String validationTermsRequired = 'validation.termsRequired';
+  static const String validationSpecialtyRequired = 'validation.specialtyRequired';
+  static const String validationRatingRequired = 'validation.ratingRequired';
+  static const String validationCommentTooLong = 'validation.commentTooLong';
+  static const String validationInvalidLocation = 'validation.invalidLocation';
 
   // --- errors ---
   static const String errorsGeneric = 'errors.generic';
@@ -120,6 +125,12 @@ abstract final class AppStrings {
   static const String errorsSaveFailed = 'errors.saveFailed';
   static const String errorsConflict = 'errors.conflict';
   static const String errorsTooManyRequests = 'errors.tooManyRequests';
+
+  // --- backendErrors ---
+  static const String backendErrorsOnlyPatientsCanBook = 'backendErrors.onlyPatientsCanBook';
+  static const String backendErrorsInvalidStatus = 'backendErrors.invalidStatus';
+  static const String backendErrorsInvalidStatusTransition = 'backendErrors.invalidStatusTransition';
+  static const String backendErrorsAppointmentNotStarted = 'backendErrors.appointmentNotStarted';
 
   // --- states ---
   static const String statesOfflineTitle = 'states.offlineTitle';
@@ -227,6 +238,9 @@ abstract final class AppStrings {
   static const String permissionsCalendarTitle = 'permissions.calendarTitle';
   static const String permissionsCalendarMessage = 'permissions.calendarMessage';
   static const String permissionsCalendarDeniedMessage = 'permissions.calendarDeniedMessage';
+  static const String permissionsLocationTitle = 'permissions.locationTitle';
+  static const String permissionsLocationMessage = 'permissions.locationMessage';
+  static const String permissionsLocationDeniedMessage = 'permissions.locationDeniedMessage';
 
   // --- home ---
   static const String homeGreetingMorning = 'home.greetingMorning';
@@ -267,6 +281,9 @@ abstract final class AppStrings {
   static const String doctorsDoctorPrefix = 'doctors.doctorPrefix';
   static const String doctorsYearsExperience = 'doctors.yearsExperience';
   static const String doctorsReviewsCount = 'doctors.reviewsCount';
+  static const String doctorsNewDoctor = 'doctors.newDoctor';
+  static const String doctorsRecommendPercent = 'doctors.recommendPercent';
+  static const String doctorsPatientsServed = 'doctors.patientsServed';
 
   // --- doctorProfile ---
   static const String doctorProfileTitle = 'doctorProfile.title';
@@ -275,6 +292,7 @@ abstract final class AppStrings {
   static const String doctorProfileRating = 'doctorProfile.rating';
   static const String doctorProfileReviews = 'doctorProfile.reviews';
   static const String doctorProfilePatients = 'doctorProfile.patients';
+  static const String doctorProfileRecommend = 'doctorProfile.recommend';
   static const String doctorProfileClinic = 'doctorProfile.clinic';
   static const String doctorProfileClinicAddress = 'doctorProfile.clinicAddress';
   static const String doctorProfileWorkingHours = 'doctorProfile.workingHours';
@@ -284,6 +302,54 @@ abstract final class AppStrings {
   static const String doctorProfileAvailableSlotsToday = 'doctorProfile.availableSlotsToday';
   static const String doctorProfileNoSlotsToday = 'doctorProfile.noSlotsToday';
   static const String doctorProfileDoctorUnavailable = 'doctorProfile.doctorUnavailable';
+
+  // --- specialties ---
+  static const String specialtiesTitle = 'specialties.title';
+  static const String specialtiesSearchHint = 'specialties.searchHint';
+  static const String specialtiesSelect = 'specialties.select';
+  static const String specialtiesNoResultsTitle = 'specialties.noResultsTitle';
+  static const String specialtiesNoResultsMessage = 'specialties.noResultsMessage';
+  static const String specialtiesLoadFailed = 'specialties.loadFailed';
+  static const String specialtiesNotSet = 'specialties.notSet';
+
+  // --- clinic ---
+  static const String clinicTitle = 'clinic.title';
+  static const String clinicName = 'clinic.name';
+  static const String clinicNameHint = 'clinic.nameHint';
+  static const String clinicAddress = 'clinic.address';
+  static const String clinicAddressHint = 'clinic.addressHint';
+  static const String clinicLocation = 'clinic.location';
+  static const String clinicPickOnMap = 'clinic.pickOnMap';
+  static const String clinicUseCurrentLocation = 'clinic.useCurrentLocation';
+  static const String clinicLocationSelected = 'clinic.locationSelected';
+  static const String clinicChangeLocation = 'clinic.changeLocation';
+  static const String clinicRemoveLocation = 'clinic.removeLocation';
+  static const String clinicNotSet = 'clinic.notSet';
+  static const String clinicLocationUnavailable = 'clinic.locationUnavailable';
+  static const String clinicMapsOpenFailed = 'clinic.mapsOpenFailed';
+
+  // --- reviews ---
+  static const String reviewsTitle = 'reviews.title';
+  static const String reviewsSubtitle = 'reviews.subtitle';
+  static const String reviewsTapToRate = 'reviews.tapToRate';
+  static const String reviewsRating1 = 'reviews.rating1';
+  static const String reviewsRating2 = 'reviews.rating2';
+  static const String reviewsRating3 = 'reviews.rating3';
+  static const String reviewsRating4 = 'reviews.rating4';
+  static const String reviewsRating5 = 'reviews.rating5';
+  static const String reviewsCommentLabel = 'reviews.commentLabel';
+  static const String reviewsCommentHint = 'reviews.commentHint';
+  static const String reviewsSubmit = 'reviews.submit';
+  static const String reviewsSubmitting = 'reviews.submitting';
+  static const String reviewsSuccess = 'reviews.success';
+  static const String reviewsFailed = 'reviews.failed';
+  static const String reviewsRateVisit = 'reviews.rateVisit';
+  static const String reviewsAlreadyReviewed = 'reviews.alreadyReviewed';
+  static const String reviewsNotCompleted = 'reviews.notCompleted';
+  static const String reviewsPatientReviews = 'reviews.patientReviews';
+  static const String reviewsVerifiedPatient = 'reviews.verifiedPatient';
+  static const String reviewsNoReviewsTitle = 'reviews.noReviewsTitle';
+  static const String reviewsNoReviewsMessage = 'reviews.noReviewsMessage';
 
   // --- booking ---
   static const String bookingSelectDateTime = 'booking.selectDateTime';
@@ -391,6 +457,7 @@ abstract final class AppStrings {
   static const String rescheduleConflictPatient = 'reschedule.conflictPatient';
   static const String rescheduleNotAllowed = 'reschedule.notAllowed';
   static const String rescheduleWindowWarning = 'reschedule.windowWarning';
+  static const String reschedulePendingReconfirmation = 'reschedule.pendingReconfirmation';
   static const String rescheduleProposedByDoctor = 'reschedule.proposedByDoctor';
   static const String rescheduleAcceptProposal = 'reschedule.acceptProposal';
   static const String rescheduleDeclineProposal = 'reschedule.declineProposal';
@@ -446,6 +513,8 @@ abstract final class AppStrings {
   static const String notificationsPatientRescheduledBody = 'notifications.patientRescheduledBody';
   static const String notificationsAdminCancelledBody = 'notifications.adminCancelledBody';
   static const String notificationsReassignedBody = 'notifications.reassignedBody';
+  static const String notificationsReviewRequestTitle = 'notifications.reviewRequestTitle';
+  static const String notificationsReviewRequestBody = 'notifications.reviewRequestBody';
   static const String notificationsIn24Hours = 'notifications.in24Hours';
   static const String notificationsIn1Hour = 'notifications.in1Hour';
   static const String notificationsChannelName = 'notifications.channelName';
@@ -541,6 +610,14 @@ abstract final class AppStrings {
   static const String availabilitySaveFailed = 'availability.saveFailed';
   static const String availabilityConflictsWithAppointments = 'availability.conflictsWithAppointments';
   static const String availabilityViewConflicts = 'availability.viewConflicts';
+
+  // --- doctorEdit ---
+  static const String doctorEditTitle = 'doctorEdit.title';
+  static const String doctorEditProfessionalInfo = 'doctorEdit.professionalInfo';
+  static const String doctorEditSaved = 'doctorEdit.saved';
+  static const String doctorEditSaveFailed = 'doctorEdit.saveFailed';
+  static const String doctorEditIncompleteTitle = 'doctorEdit.incompleteTitle';
+  static const String doctorEditIncompleteMessage = 'doctorEdit.incompleteMessage';
 
   // --- requests ---
   static const String requestsTitle = 'requests.title';
@@ -688,4 +765,73 @@ abstract final class AppStrings {
   static const String adminSettingsSave = 'adminSettings.save';
   static const String adminSettingsSaved = 'adminSettings.saved';
   static const String adminSettingsSaveFailed = 'adminSettings.saveFailed';
+
+  // ---------------------------------------------------------------------
+  // Hand-written helpers (keep them if you regenerate the key list above).
+  // ---------------------------------------------------------------------
+
+  /// Maps the `appointments.status` value from Supabase to its translation key.
+  /// The database value `booked` (waiting for the doctor) is shown as "pending".
+  static const Map<String, String> _statusKeys = {
+    'booked': statusPending,
+    'confirmed': statusConfirmed,
+    'completed': statusCompleted,
+    'cancelled': statusCancelled,
+    'no_show': statusNoShow,
+  };
+
+  static String statusKeyFromDb(String? status) => _statusKeys[status] ?? statusPending;
+
+  /// Maps the error code raised by the Supabase RPC functions
+  /// (the `PostgrestException.message`, e.g. `slot_unavailable`)
+  /// to a translation key. Unknown codes fall back to the generic error.
+  static const Map<String, String> _backendErrorKeys = {
+    'not_authenticated': errorsUnauthorized,
+    'forbidden': errorsForbidden,
+    'appointment_not_found': errorsNotFound,
+    'user_not_found': errorsNotFound,
+    'doctor_not_found': doctorProfileDoctorUnavailable,
+    'slot_unavailable': bookingSlotTakenMessage,
+    'only_patients_can_book': backendErrorsOnlyPatientsCanBook,
+    'invalid_status': backendErrorsInvalidStatus,
+    'invalid_status_transition': backendErrorsInvalidStatusTransition,
+    'appointment_not_started': backendErrorsAppointmentNotStarted,
+    'too_late_to_cancel': appointmentsCancelNotAllowed,
+    'too_late_to_reschedule': rescheduleNotAllowed,
+    'cannot_change_own_role': adminUsersCannotChangeOwnRole,
+    'invalid_rating': validationRatingRequired,
+    'appointment_not_completed': reviewsNotCompleted,
+    'already_reviewed': reviewsAlreadyReviewed,
+  };
+
+  static String backendErrorKey(String? code) => _backendErrorKeys[code?.trim()] ?? errorsGeneric;
+
+  /// `working_hours.weekday` follows Postgres `extract(dow ...)`:
+  /// 0 = Sunday ... 6 = Saturday.
+  static const List<String> _weekdayKeys = [
+    weekdaysSunday,
+    weekdaysMonday,
+    weekdaysTuesday,
+    weekdaysWednesday,
+    weekdaysThursday,
+    weekdaysFriday,
+    weekdaysSaturday,
+  ];
+
+  static const List<String> _weekdayShortKeys = [
+    weekdaysSunShort,
+    weekdaysMonShort,
+    weekdaysTueShort,
+    weekdaysWedShort,
+    weekdaysThuShort,
+    weekdaysFriShort,
+    weekdaysSatShort,
+  ];
+
+  static String weekdayKeyFromDb(int dbWeekday) => _weekdayKeys[dbWeekday];
+
+  static String weekdayShortKeyFromDb(int dbWeekday) => _weekdayShortKeys[dbWeekday];
+
+  /// Dart's [DateTime.weekday] is Mon=1 ... Sun=7; the database uses Sun=0.
+  static int dbWeekdayFromDateTime(DateTime date) => date.weekday % 7;
 }

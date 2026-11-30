@@ -13,7 +13,6 @@ class AppConfig {
   final String supabaseUrl;
   final String supabaseKey;
 
-  // hiCarePoint@12
   bool get isProduction => env == Environment.production;
 
   static const _envName = String.fromEnvironment('ENV');

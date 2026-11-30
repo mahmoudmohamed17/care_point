@@ -38,6 +38,13 @@ class DoctorAppBar extends StatelessWidget {
           backgroundColor: context.colorScheme.surface,
           onTap: () {},
         ),
+        8.horizontalSpace,
+        IconTile(
+          icon: Icon(Icons.star_border_outlined, size: 20.w),
+          padding: 12,
+          backgroundColor: context.colorScheme.surface,
+          onTap: () {},
+        ),
         16.horizontalSpace,
       ],
       flexibleSpace: FlexibleSpaceBar(

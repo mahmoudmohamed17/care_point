@@ -116,7 +116,11 @@
     "endBeforeStart": "End time must be after start time",
     "breakOutsideHours": "Break must be within working hours",
     "breaksOverlap": "Breaks cannot overlap",
-    "termsRequired": "You must accept the terms to continue"
+    "termsRequired": "You must accept the terms to continue",
+    "specialtyRequired": "Select your specialty",
+    "ratingRequired": "Select a rating",
+    "commentTooLong": "Comment cannot exceed {max} characters",
+    "invalidLocation": "Select a valid location on the map"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -132,6 +136,12 @@
     "saveFailed": "Could not save changes",
     "conflict": "This action conflicts with existing data",
     "tooManyRequests": "Too many attempts. Please wait a moment."
+  },
+  "backendErrors": {
+    "onlyPatientsCanBook": "Only patient accounts can book appointments",
+    "invalidStatus": "This appointment cannot be changed in its current status",
+    "invalidStatusTransition": "This status change is not allowed",
+    "appointmentNotStarted": "You can only complete a visit or mark a no-show after the appointment time"
   },
   "states": {
     "offlineTitle": "You are offline",
@@ -238,7 +248,10 @@
     "notificationsDeniedMessage": "Turn on notifications in your device settings to receive appointment reminders.",
     "calendarTitle": "Add visits to your calendar",
     "calendarMessage": "Allow calendar access so appointments can be saved to your calendar.",
-    "calendarDeniedMessage": "Calendar access is off. Enable it in your device settings."
+    "calendarDeniedMessage": "Calendar access is off. Enable it in your device settings.",
+    "locationTitle": "Show your clinic on the map",
+    "locationMessage": "Allow location access to pin your clinic's position automatically.",
+    "locationDeniedMessage": "Location access is off. Enable it in your device settings."
   },
   "home": {
     "greetingMorning": "Good morning, {name}",
@@ -292,6 +305,16 @@
       "few": "{} reviews",
       "many": "{} reviews",
       "other": "{} reviews"
+    },
+    "newDoctor": "New",
+    "recommendPercent": "{percent}% recommend",
+    "patientsServed": {
+      "zero": "No patients yet",
+      "one": "{} patient treated",
+      "two": "{} patients treated",
+      "few": "{} patients treated",
+      "many": "{} patients treated",
+      "other": "{} patients treated"
     }
   },
   "doctorProfile": {
@@ -301,6 +324,7 @@
     "rating": "Rating",
     "reviews": "Reviews",
     "patients": "Patients",
+    "recommend": "Recommend",
     "clinic": "Clinic",
     "clinicAddress": "Clinic address",
     "workingHours": "Working hours",
@@ -310,6 +334,54 @@
     "availableSlotsToday": "Available slots today",
     "noSlotsToday": "No slots available today",
     "doctorUnavailable": "This doctor is currently unavailable"
+  },
+  "specialties": {
+    "title": "Specialties",
+    "searchHint": "Search specialties",
+    "select": "Select specialty",
+    "noResultsTitle": "No specialties found",
+    "noResultsMessage": "Try a different search.",
+    "loadFailed": "Could not load specialties",
+    "notSet": "No specialty selected"
+  },
+  "clinic": {
+    "title": "Clinic information",
+    "name": "Clinic name",
+    "nameHint": "e.g. Al-Shifa Clinic",
+    "address": "Clinic address",
+    "addressHint": "Street, area, city",
+    "location": "Clinic location",
+    "pickOnMap": "Pick location on map",
+    "useCurrentLocation": "Use my current location",
+    "locationSelected": "Location selected",
+    "changeLocation": "Change location",
+    "removeLocation": "Remove location",
+    "notSet": "Clinic details have not been added yet",
+    "locationUnavailable": "Clinic location is not available",
+    "mapsOpenFailed": "Could not open maps"
+  },
+  "reviews": {
+    "title": "Rate your visit",
+    "subtitle": "How was your visit with {doctor}?",
+    "tapToRate": "Tap a star to rate",
+    "rating1": "Very poor",
+    "rating2": "Poor",
+    "rating3": "Okay",
+    "rating4": "Good",
+    "rating5": "Excellent",
+    "commentLabel": "Your comment",
+    "commentHint": "Share your experience (optional)",
+    "submit": "Submit review",
+    "submitting": "Submitting...",
+    "success": "Thank you for your review",
+    "failed": "Could not submit your review",
+    "rateVisit": "Rate this visit",
+    "alreadyReviewed": "You have already reviewed this visit",
+    "notCompleted": "You can review a visit after it is completed",
+    "patientReviews": "Patient reviews",
+    "verifiedPatient": "Verified patient",
+    "noReviewsTitle": "No reviews yet",
+    "noReviewsMessage": "Reviews from patients will appear here."
   },
   "booking": {
     "selectDateTime": "Select date and time",
@@ -424,6 +496,7 @@
     "conflictPatient": "You already have another appointment at that time.",
     "notAllowed": "This appointment can no longer be rescheduled",
     "windowWarning": "Rescheduling is only allowed at least {hours} hours before the visit.",
+    "pendingReconfirmation": "The doctor will need to confirm the new time.",
     "proposedByDoctor": "{doctor} proposed a new time",
     "acceptProposal": "Accept new time",
     "declineProposal": "Decline"
@@ -479,6 +552,8 @@
     "patientRescheduledBody": "{patient} moved the appointment to {date} at {time}.",
     "adminCancelledBody": "Your appointment on {date} was cancelled by the clinic.",
     "reassignedBody": "Your appointment was reassigned to {doctor}.",
+    "reviewRequestTitle": "How was your visit?",
+    "reviewRequestBody": "Rate your visit with {doctor}.",
     "in24Hours": "tomorrow",
     "in1Hour": "in 1 hour",
     "channelName": "Appointment alerts",
@@ -574,6 +649,14 @@
     "saveFailed": "Could not save availability",
     "conflictsWithAppointments": "Some existing appointments conflict with these changes.",
     "viewConflicts": "View conflicting appointments"
+  },
+  "doctorEdit": {
+    "title": "Edit doctor profile",
+    "professionalInfo": "Professional information",
+    "saved": "Profile saved",
+    "saveFailed": "Could not save your profile",
+    "incompleteTitle": "Complete your profile",
+    "incompleteMessage": "Choose your specialty and add your clinic details so patients can find and book you."
   },
   "requests": {
     "title": "Appointment requests",

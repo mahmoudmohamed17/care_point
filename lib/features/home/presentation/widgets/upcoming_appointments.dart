@@ -43,8 +43,6 @@ class _UpcomingAppointmentsState extends State<UpcomingAppointments> {
             clipBehavior: Clip.none,
             viewportFraction: 1,
             enlargeCenterPage: true,
-            autoPlay: true,
-            autoPlayInterval: const Duration(seconds: 3),
           ),
           indicator: CarouselIndicatorOptions(
             style: SmoothDotIndicatorStyle(
@@ -99,22 +97,28 @@ class _AppointmentItem extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16.r),
                   ),
                   height: 70.h,
-                  width: 60.w,
+                  width: 60.h,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     spacing: 4,
                     children: [
-                      Text(
-                        '24',
-                        style: context.textTheme.displaySmall?.copyWith(
-                          color: context.colorScheme.onPrimaryContainer,
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '24',
+                          style: context.textTheme.displaySmall?.copyWith(
+                            color: context.colorScheme.onPrimaryContainer,
+                          ),
                         ),
                       ),
-                      Text(
-                        'JUN',
-                        style: context.textTheme.labelSmall?.copyWith(
-                          color: context.colorScheme.onPrimaryContainer,
-                          fontWeight: FontWeight.w600,
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          'JUN',
+                          style: context.textTheme.labelSmall?.copyWith(
+                            color: context.colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -191,10 +195,13 @@ class _InfoItem extends StatelessWidget {
           size: 14.sp,
           color: Colors.white,
         ),
-        Text(
-          label,
-          style: context.textTheme.labelSmall?.copyWith(
-            color: Colors.white,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            style: context.textTheme.labelSmall?.copyWith(
+              color: Colors.white,
+            ),
           ),
         ),
       ],

@@ -5,8 +5,9 @@ formatter:
   trailing_commas: "preserve"
 
 analyzer:
-  errors: 
-     unused_element_parameter: ignore
+  errors:
+    depend_on_referenced_packages: ignore
+    unused_element_parameter: ignore
   exclude:
     - build/**
     - android/**
