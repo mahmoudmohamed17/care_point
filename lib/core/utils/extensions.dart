@@ -2,6 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/error_handler/failure.dart';
+import 'app_strings.dart';
+
 extension StringExtension on String {
   /// Capitalizes first letter of the string
   String capitalize() {
@@ -138,4 +141,45 @@ extension DateFormatter on DateTime {
   String timeWithPeriod({String? locale}) {
     return DateFormat('hh:mm a', locale).format(this);
   }
+}
+
+/// Translates the current failure's message using the current locale context.
+///
+/// Incase the `Failure` is coming from a `Bloc/Cubit` use it like this:
+/// ```dart
+/// Text(state.failure.localized)
+/// ```
+///
+/// Otherwise, the `Bloc/Cubit` could return the localized string key, see this example:
+/// ```dart
+/// // The state
+/// final class BookingSuccess extends BookingState {
+///   const BookingSuccess({this.messageKey = AppStrings.bookingSuccess});
+///   final String messageKey;
+/// }
+///
+/// // The UI
+/// Text(context.tr(state.messageKey))
+/// ```
+extension LocalizedFailure on Failure {
+  String get _l10nKey => switch (this) {
+    NetworkFailure() => AppStrings.errorNetwork,
+    TimeoutFailure() => AppStrings.errorTimeout,
+    CancelledFailure() => AppStrings.errorCancelled,
+    UnauthorizedFailure() => AppStrings.errorSessionExpired,
+    ForbiddenFailure() => AppStrings.errorForbidden,
+    InvalidCredentialsFailure() => AppStrings.errorInvalidCredentials,
+    EmailAlreadyInUseFailure() => AppStrings.errorEmailInUse,
+    EmailNotConfirmedFailure() => AppStrings.errorEmailNotConfirmed,
+    NotFoundFailure() => AppStrings.errorNotFound,
+    ConflictFailure() => AppStrings.errorConflict,
+    ParsingFailure() => AppStrings.errorParsing,
+    StorageFailure() => AppStrings.errorStorage,
+    CacheFailure() => AppStrings.errorCache,
+    ServerFailure() => AppStrings.errorServer,
+    UnknownFailure() => AppStrings.errorUnknown,
+    SlotTakenFailure() => AppStrings.errorSlotTaken,
+  };
+
+  String get localized => _l10nKey.tr();
 }

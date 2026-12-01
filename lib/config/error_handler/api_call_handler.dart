@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
 
-import 'api_exception.dart';
+import 'app_exception.dart';
 import 'failure.dart';
 
 typedef Result<T> = Either<Failure, T>;
@@ -10,7 +10,7 @@ abstract class ApiCallHandler {
   static Future<Result<T>> run<T>(Future<T> Function() call) async {
     try {
       return Right(await call());
-    } on ApiException catch (e) {
+    } on AppException catch (e) {
       return Left(e.failure);
     } on FormatException catch (e) {
       _log(e);

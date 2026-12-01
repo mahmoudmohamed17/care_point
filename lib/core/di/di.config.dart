@@ -17,6 +17,7 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart'
     as _i161;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
+import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
 
 import '../../config/api/api_consumer.dart' as _i937;
 import '../../config/api/dio_consumer.dart' as _i180;
@@ -25,6 +26,7 @@ import '../../config/network/connectivity_cubit.dart' as _i206;
 import '../../config/network/network_info.dart' as _i492;
 import '../cubits/app_flow_cubit.dart' as _i49;
 import '../cubits/theme_cubit.dart' as _i525;
+import '../services/supabase/supabase_auth_service.dart' as _i917;
 import '../utils/shared_prefs_helper.dart' as _i964;
 import 'modules.dart' as _i738;
 
@@ -43,6 +45,7 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i558.FlutterSecureStorage>(() => modules.secureStorage);
+    gh.lazySingleton<_i454.SupabaseClient>(() => modules.supabaseClient);
     gh.lazySingleton<_i161.InternetConnection>(
       () => modules.internetConnection,
     );
@@ -52,6 +55,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i839.TokenStorage>(
       () => _i839.TokenStorage(gh<_i558.FlutterSecureStorage>()),
+    );
+    gh.lazySingleton<_i917.SupabaseAuthService>(
+      () => _i917.SupabaseAuthService(gh<_i454.SupabaseClient>()),
     );
     gh.lazySingleton<_i964.SharedPrefsHelper>(
       () => _i964.SharedPrefsHelper(gh<_i460.SharedPreferences>()),

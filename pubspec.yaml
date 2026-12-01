@@ -42,6 +42,7 @@ dependencies:
   supabase_flutter: ^2.18.3
   carousel_slider_dots: ^1.0.3
   device_preview_plus: ^2.9.9
+  equatable: ^3.0.0
 
 dev_dependencies:
   flutter_test:

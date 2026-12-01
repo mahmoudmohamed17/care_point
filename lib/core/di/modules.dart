@@ -14,6 +14,7 @@ abstract class Modules {
   @preResolve
   @singleton
   Future<SharedPreferences> get sharedPreferences => SharedPreferences.getInstance();
+  
   @lazySingleton
   FlutterSecureStorage get secureStorage => const FlutterSecureStorage();
 

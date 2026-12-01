@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
-import '../error_handler/api_exception.dart';
+import '../error_handler/app_exception.dart';
 import '../error_handler/failure.dart';
 import '../error_handler/failure_mapper.dart';
 import '../network/connectivity_cubit.dart';
@@ -72,13 +72,13 @@ class DioConsumer implements ApiConsumer {
   Future<dynamic> _send(Future<Response<dynamic>> Function() request) async {
     // Fail fast only when we KNOW we're offline. Unknown/online go through.
     if (_connectivity.state is ConnectivityOffline) {
-      throw const ApiException(NetworkFailure());
+      throw const AppException(NetworkFailure());
     }
 
     try {
       return (await request()).data;
     } on DioException catch (e) {
-      throw ApiException(FailureMapper.fromDio(e));
+      throw AppException(FailureMapper.fromDio(e));
     }
   }
 }

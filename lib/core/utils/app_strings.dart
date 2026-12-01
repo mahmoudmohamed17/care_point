@@ -112,19 +112,22 @@ abstract final class AppStrings {
   static const String validationInvalidLocation = 'validation.invalidLocation';
 
   // --- errors ---
-  static const String errorsGeneric = 'errors.generic';
-  static const String errorsNetwork = 'errors.network';
-  static const String errorsTimeout = 'errors.timeout';
-  static const String errorsServer = 'errors.server';
-  static const String errorsUnauthorized = 'errors.unauthorized';
-  static const String errorsForbidden = 'errors.forbidden';
-  static const String errorsNotFound = 'errors.notFound';
-  static const String errorsSessionExpired = 'errors.sessionExpired';
-  static const String errorsUnknown = 'errors.unknown';
-  static const String errorsLoadFailed = 'errors.loadFailed';
-  static const String errorsSaveFailed = 'errors.saveFailed';
-  static const String errorsConflict = 'errors.conflict';
-  static const String errorsTooManyRequests = 'errors.tooManyRequests';
+  static const errorNetwork = 'errors.network';
+  static const errorTimeout = 'errors.timeout';
+  static const errorCancelled = 'errors.cancelled';
+  static const errorSessionExpired = 'errors.session_expired';
+  static const errorForbidden = 'errors.forbidden';
+  static const errorInvalidCredentials = 'errors.invalid_credentials';
+  static const errorEmailInUse = 'errors.email_in_use';
+  static const errorEmailNotConfirmed = 'errors.email_not_confirmed';
+  static const errorNotFound = 'errors.not_found';
+  static const errorConflict = 'errors.conflict';
+  static const errorParsing = 'errors.parsing';
+  static const errorStorage = 'errors.storage';
+  static const errorCache = 'errors.cache';
+  static const errorServer = 'errors.server';
+  static const errorUnknown = 'errors.unknown';
+  static const errorSlotTaken = 'errors.slot_taken';
 
   // --- backendErrors ---
   static const String backendErrorsOnlyPatientsCanBook = 'backendErrors.onlyPatientsCanBook';
@@ -766,12 +769,6 @@ abstract final class AppStrings {
   static const String adminSettingsSaved = 'adminSettings.saved';
   static const String adminSettingsSaveFailed = 'adminSettings.saveFailed';
 
-  // ---------------------------------------------------------------------
-  // Hand-written helpers (keep them if you regenerate the key list above).
-  // ---------------------------------------------------------------------
-
-  /// Maps the `appointments.status` value from Supabase to its translation key.
-  /// The database value `booked` (waiting for the doctor) is shown as "pending".
   static const Map<String, String> _statusKeys = {
     'booked': statusPending,
     'confirmed': statusConfirmed,
@@ -779,32 +776,6 @@ abstract final class AppStrings {
     'cancelled': statusCancelled,
     'no_show': statusNoShow,
   };
-
-  static String statusKeyFromDb(String? status) => _statusKeys[status] ?? statusPending;
-
-  /// Maps the error code raised by the Supabase RPC functions
-  /// (the `PostgrestException.message`, e.g. `slot_unavailable`)
-  /// to a translation key. Unknown codes fall back to the generic error.
-  static const Map<String, String> _backendErrorKeys = {
-    'not_authenticated': errorsUnauthorized,
-    'forbidden': errorsForbidden,
-    'appointment_not_found': errorsNotFound,
-    'user_not_found': errorsNotFound,
-    'doctor_not_found': doctorProfileDoctorUnavailable,
-    'slot_unavailable': bookingSlotTakenMessage,
-    'only_patients_can_book': backendErrorsOnlyPatientsCanBook,
-    'invalid_status': backendErrorsInvalidStatus,
-    'invalid_status_transition': backendErrorsInvalidStatusTransition,
-    'appointment_not_started': backendErrorsAppointmentNotStarted,
-    'too_late_to_cancel': appointmentsCancelNotAllowed,
-    'too_late_to_reschedule': rescheduleNotAllowed,
-    'cannot_change_own_role': adminUsersCannotChangeOwnRole,
-    'invalid_rating': validationRatingRequired,
-    'appointment_not_completed': reviewsNotCompleted,
-    'already_reviewed': reviewsAlreadyReviewed,
-  };
-
-  static String backendErrorKey(String? code) => _backendErrorKeys[code?.trim()] ?? errorsGeneric;
 
   /// `working_hours.weekday` follows Postgres `extract(dow ...)`:
   /// 0 = Sunday ... 6 = Saturday.

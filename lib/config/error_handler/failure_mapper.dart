@@ -22,10 +22,8 @@ abstract class FailureMapper {
 
   static Failure _fromResponse(Response<dynamic>? res) {
     final code = res?.statusCode;
-    final body = res?.data;
-    final serverMessage = body is Map ? body['message']?.toString() : null;
 
     if (code == 401) return const UnauthorizedFailure();
-    return ServerFailure(serverMessage ?? 'Something went wrong.', statusCode: code);
+    return const ServerFailure();
   }
 }
