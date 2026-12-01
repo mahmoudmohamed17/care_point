@@ -22,7 +22,11 @@ class DoctorDetailsScreen extends StatelessWidget {
               slivers: [
                 DoctorAppBar(),
                 OverviewInfo(),
-                StatisticsInfo(),
+                StatisticsInfo(
+                  patientsCount: 45,
+                  yearsExperience: 12,
+                  recommendPercent: 98,
+                ),
                 AboutDoctor(),
                 ClinicAddressAndFees(),
               ],

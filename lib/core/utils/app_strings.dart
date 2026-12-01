@@ -279,7 +279,7 @@ abstract final class AppStrings {
   static const String doctorsFee = 'doctors.fee';
   static const String doctorsNextAvailable = 'doctors.nextAvailable';
   static const String doctorsDoctorPrefix = 'doctors.doctorPrefix';
-  static const String doctorsYearsExperience = 'doctors.yearsExperience';
+  static const String doctorsExperienceYears = 'doctors.experienceYears';
   static const String doctorsReviewsCount = 'doctors.reviewsCount';
   static const String doctorsNewDoctor = 'doctors.newDoctor';
   static const String doctorsRecommendPercent = 'doctors.recommendPercent';

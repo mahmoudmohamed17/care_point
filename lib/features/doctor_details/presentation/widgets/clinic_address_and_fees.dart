@@ -65,7 +65,8 @@ class _Tile extends StatelessWidget {
       onTap: onTap,
       leading: IconTile(
         icon: icon,
-        backgroundColor: context.colorScheme.outlineVariant,
+        backgroundColor: context.colorScheme.outlineVariant.withValues(alpha: 0.50),
+        animate: false,
       ),
       title: Text(
         context.tr(title),

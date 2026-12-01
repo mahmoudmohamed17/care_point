@@ -1,38 +1,58 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/utils/app_strings.dart';
 import '../../../../core/utils/extensions.dart';
 
 class StatisticsInfo extends StatelessWidget {
-  const new({super.key});
+  final int yearsExperience;
+  final int patientsCount;
+  final int recommendPercent;
+
+  const new({
+    super.key,
+    required this.yearsExperience,
+    required this.patientsCount,
+    required this.recommendPercent,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final List<({String value, String label})> items = [
+      (value: '$yearsExperience', label: AppStrings.doctorsExperienceYears),
+      (value: '$patientsCount', label: AppStrings.patientsTitle),
+      (value: '$recommendPercent%', label: AppStrings.doctorProfileRecommend),
+    ];
+
     return SliverPadding(
       padding: const EdgeInsets.all(16),
       sliver: SliverToBoxAdapter(
         child: Container(
-          height: 70.h,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: context.colorScheme.outlineVariant,
+            color: context.colorScheme.outlineVariant.withValues(alpha: 0.50),
             borderRadius: BorderRadius.circular(20.r),
           ),
           padding: const EdgeInsets.all(16),
-          alignment: Alignment.center,
-          child: ListView.separated(
-            physics: const NeverScrollableScrollPhysics(),
-            scrollDirection: Axis.horizontal,
-            shrinkWrap: true,
-            itemBuilder: (_, _) => const _Info(
-              value: '12',
-              label: 'Recommended',
+          child: IntrinsicHeight(
+            child: Row(
+              children: [
+                for (var i = 0; i < items.length; i++) ...[
+                  if (i != 0)
+                    VerticalDivider(
+                      width: 16,
+                      color: context.colorScheme.outline,
+                    ),
+                  Expanded(
+                    child: _Info(
+                      value: items[i].value,
+                      label: items[i].label,
+                    ),
+                  ),
+                ],
+              ],
             ),
-            separatorBuilder: (_, _) => VerticalDivider(
-              width: 16,
-              color: context.colorScheme.outline,
-            ),
-            itemCount: 3,
           ),
         ),
       ),
@@ -45,7 +65,6 @@ class _Info extends StatelessWidget {
   final String label;
 
   const new({
-    super.key,
     required this.value,
     required this.label,
   });
@@ -63,8 +82,9 @@ class _Info extends StatelessWidget {
           ),
         ),
         Text(
-          label,
-          style: context.textTheme.labelMedium?.copyWith(
+          context.tr(label),
+          textAlign: TextAlign.center,
+          style: context.textTheme.labelSmall?.copyWith(
             color: context.colorScheme.outline,
           ),
         ),

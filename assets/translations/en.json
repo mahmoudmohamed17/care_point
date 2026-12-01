@@ -290,14 +290,7 @@
     "fee": "Fee",
     "nextAvailable": "Next available",
     "doctorPrefix": "Dr. {name}",
-    "yearsExperience": {
-      "zero": "{} years of experience",
-      "one": "{} year of experience",
-      "two": "{} years of experience",
-      "few": "{} years of experience",
-      "many": "{} years of experience",
-      "other": "{} years of experience"
-    },
+    "experienceYears": "Experience years",
     "reviewsCount": {
       "zero": "{} reviews",
       "one": "{} review",

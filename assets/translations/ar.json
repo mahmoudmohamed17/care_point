@@ -290,14 +290,7 @@
     "fee": "سعر الكشف",
     "nextAvailable": "أقرب موعد متاح",
     "doctorPrefix": "د. {name}",
-    "yearsExperience": {
-      "zero": "{} سنة خبرة",
-      "one": "سنة خبرة",
-      "two": "سنتا خبرة",
-      "few": "{} سنوات خبرة",
-      "many": "{} سنة خبرة",
-      "other": "{} سنة خبرة"
-    },
+    "experienceYears": "سنين الخبرة",
     "reviewsCount": {
       "zero": "{} تقييم",
       "one": "تقييم واحد",
