@@ -27,6 +27,8 @@ import '../../config/network/network_info.dart' as _i492;
 import '../cubits/app_flow_cubit.dart' as _i49;
 import '../cubits/theme_cubit.dart' as _i525;
 import '../services/supabase/supabase_auth_service.dart' as _i917;
+import '../services/supabase/supabase_database_service.dart' as _i480;
+import '../services/supabase/supabase_storage_service.dart' as _i208;
 import '../utils/shared_prefs_helper.dart' as _i964;
 import 'modules.dart' as _i738;
 
@@ -58,6 +60,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i917.SupabaseAuthService>(
       () => _i917.SupabaseAuthService(gh<_i454.SupabaseClient>()),
+    );
+    gh.lazySingleton<_i480.SupabaseDatabaseService>(
+      () => _i480.SupabaseDatabaseService(gh<_i454.SupabaseClient>()),
+    );
+    gh.lazySingleton<_i208.SupabaseStorageService>(
+      () => _i208.SupabaseStorageService(gh<_i454.SupabaseClient>()),
     );
     gh.lazySingleton<_i964.SharedPrefsHelper>(
       () => _i964.SharedPrefsHelper(gh<_i460.SharedPreferences>()),
