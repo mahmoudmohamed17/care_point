@@ -5,6 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import '../utils/extensions.dart';
 
 class CustomOutlinedButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+  final Color? borderColor;
+  final Widget? icon;
+  final double borderRadius;
+  final double width;
+  final double height;
+  final IconAlignment? iconAlignment;
+
   const CustomOutlinedButton({
     super.key,
     required this.text,
@@ -12,20 +21,15 @@ class CustomOutlinedButton extends StatelessWidget {
     this.icon,
     this.borderRadius = 16,
     this.borderColor,
-    this.width,
-    this.height,
+    this.width = 100,
+    this.height = 56,
+    this.iconAlignment = IconAlignment.start,
   });
-
-  final String text;
-  final VoidCallback? onPressed;
-  final Color? borderColor;
-  final Widget? icon;
-  final double borderRadius;
-  final double? width;
-  final double? height;
 
   @override
   Widget build(BuildContext context) {
+    final Color sideColor = borderColor ?? context.colorScheme.primary;
+
     return SizedBox(
       width: width,
       height: height,
@@ -37,10 +41,11 @@ class CustomOutlinedButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(borderRadius.r),
             ),
           ),
-          side: borderColor != null ? WidgetStatePropertyAll(BorderSide(color: borderColor!)) : null,
+          side: WidgetStatePropertyAll(BorderSide(color: sideColor)),
         ),
-        icon: icon,
         label: Text(context.tr(text)),
+        icon: icon,
+        iconAlignment: iconAlignment,
       ),
     );
   }

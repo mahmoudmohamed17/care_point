@@ -21,4 +21,5 @@ class AppIcons {
   static const String logoGreen = '$_path/logo-green.png';
   static const String searchLight = '$_path/search-light.svg';
   static const String searchDark = '$_path/search-dark.svg';
+  static const String google = '$_path/google.png';
 }

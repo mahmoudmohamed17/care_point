@@ -1,32 +1,27 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../utils/extensions.dart';
 
 class CustomTextButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+  final Widget? icon;
+  final Color? fontColor;
+  final double? width;
+  final double? height;
+  final IconAlignment? iconAlignment;
+
   const CustomTextButton({
     super.key,
     required this.text,
     this.onPressed,
     this.icon,
-    this.borderRadius = 16,
-    this.fontSize,
-    this.fontWeight,
     this.fontColor,
     this.width,
     this.height,
+    this.iconAlignment = IconAlignment.start,
   });
-
-  final String text;
-  final VoidCallback? onPressed;
-  final Widget? icon;
-  final double borderRadius;
-  final double? fontSize;
-  final FontWeight? fontWeight;
-  final Color? fontColor;
-  final double? width;
-  final double? height;
 
   @override
   Widget build(BuildContext context) {
@@ -34,23 +29,13 @@ class CustomTextButton extends StatelessWidget {
       width: width,
       height: height,
       child: TextButton.icon(
-        onPressed: onPressed,
         style: context.theme.textButtonTheme.style?.copyWith(
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(borderRadius.r),
-            ),
-          ),
+          foregroundColor: WidgetStatePropertyAll(fontColor),
         ),
+        onPressed: onPressed,
+        label: Text(context.tr(text)),
         icon: icon,
-        label: Text(
-          context.tr(text),
-          style: context.textTheme.titleSmall?.copyWith(
-            color: fontColor,
-            fontSize: fontSize,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
+        iconAlignment: iconAlignment,
       ),
     );
   }

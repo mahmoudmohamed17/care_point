@@ -9,8 +9,8 @@ class CustomElevatedButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Widget? icon;
   final double borderRadius;
-  final double? width;
-  final double? height;
+  final double width;
+  final double height;
   final IconAlignment? iconAlignment;
   final WidgetStateProperty<Color?>? backgroundColor;
 
@@ -20,8 +20,8 @@ class CustomElevatedButton extends StatelessWidget {
     this.onPressed,
     this.borderRadius = 16,
     this.icon,
-    this.width,
-    this.height,
+    this.width = 100,
+    this.height = 56,
     this.iconAlignment = IconAlignment.start,
     this.backgroundColor,
   });

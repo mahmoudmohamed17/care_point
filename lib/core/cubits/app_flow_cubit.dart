@@ -44,12 +44,9 @@ class AppFlowCubit extends HydratedCubit<AppFlowState> {
     };
   }
 
-  void completeLogin() => emit(AppFlowState.mainShell);
+  void navigateToMainShell() => emit(AppFlowState.mainShell);
 
-  void completeOnboarding() => emit(AppFlowState.auth);
-
-  // TODO: Delete this later
-  void returnToOnboarding() => emit(AppFlowState.auth);
+  void navigateToAuth() => emit(AppFlowState.auth);
 
   @override
   AppFlowState? fromJson(Map<String, dynamic> json) {

@@ -38,7 +38,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _onComplete() {
-    context.read<AppFlowCubit>().completeOnboarding();
+    context.read<AppFlowCubit>().navigateToAuth();
   }
 
   @override

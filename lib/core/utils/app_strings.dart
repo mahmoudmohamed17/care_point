@@ -197,6 +197,7 @@ abstract final class AppStrings {
   static const String authHidePassword = 'auth.hidePassword';
   static const String authForgotPassword = 'auth.forgotPassword';
   static const String authLoginButton = 'auth.loginButton';
+  static const String authContinueWithGoogle = 'auth.continueWithGoogle';
   static const String authRegisterButton = 'auth.registerButton';
   static const String authNoAccount = 'auth.noAccount';
   static const String authHaveAccount = 'auth.haveAccount';
