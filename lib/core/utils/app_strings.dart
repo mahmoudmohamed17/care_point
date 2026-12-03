@@ -769,7 +769,7 @@ abstract final class AppStrings {
   static const String adminSettingsSaved = 'adminSettings.saved';
   static const String adminSettingsSaveFailed = 'adminSettings.saveFailed';
 
-  static const Map<String, String> _statusKeys = {
+  static const Map<String, String> statusKeys = {
     'booked': statusPending,
     'confirmed': statusConfirmed,
     'completed': statusCompleted,

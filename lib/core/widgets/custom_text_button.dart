@@ -8,7 +8,7 @@ class CustomTextButton extends StatelessWidget {
   const CustomTextButton({
     super.key,
     required this.text,
-    required this.onPressed,
+    this.onPressed,
     this.icon,
     this.borderRadius = 16,
     this.fontSize,
@@ -19,7 +19,7 @@ class CustomTextButton extends StatelessWidget {
   });
 
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Widget? icon;
   final double borderRadius;
   final double? fontSize;

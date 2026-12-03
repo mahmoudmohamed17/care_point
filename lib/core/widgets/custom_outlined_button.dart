@@ -8,7 +8,7 @@ class CustomOutlinedButton extends StatelessWidget {
   const CustomOutlinedButton({
     super.key,
     required this.text,
-    required this.onPressed,
+    this.onPressed,
     this.icon,
     this.borderRadius = 16,
     this.borderColor,
@@ -17,7 +17,7 @@ class CustomOutlinedButton extends StatelessWidget {
   });
 
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color? borderColor;
   final Widget? icon;
   final double borderRadius;
