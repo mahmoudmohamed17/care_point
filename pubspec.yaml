@@ -43,6 +43,7 @@ dependencies:
   carousel_slider_dots: ^1.0.3
   device_preview_plus: ^2.9.9
   equatable: ^3.0.0
+  phone_form_field: ^12.0.8
 
 dev_dependencies:
   flutter_test:

@@ -203,7 +203,7 @@
     "fullName": "Full name",
     "fullNameHint": "Enter your full name",
     "phone": "Phone number",
-    "phoneHint": "01X XXXX XXXX",
+    "phoneHint": "Enter you phone number",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "forgotPassword": "Forgot password?",

@@ -17,27 +17,7 @@ class SpecialtiesList extends StatelessWidget {
     return Column(
       spacing: 16.h,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              context.tr(AppStrings.homeSpecialties),
-              style: context.textTheme.titleMedium,
-            ),
-            GestureDetector(
-              onTap: () {
-                // TODO: View all specialties
-              },
-              child: Text(
-                context.tr(AppStrings.commonSeeAll),
-                style: context.textTheme.labelMedium?.copyWith(
-                  color: context.colorScheme.onPrimaryContainer,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
+        const _Header(),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           clipBehavior: Clip.none,
@@ -53,6 +33,36 @@ class SpecialtiesList extends StatelessWidget {
                 );
               },
             ).toList(),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const new({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          context.tr(AppStrings.homeSpecialties),
+          style: context.textTheme.titleMedium,
+        ),
+        InkWell(
+          onTap: () {},
+          splashColor: Colors.transparent,
+          child: Text(
+            context.tr(AppStrings.commonSeeAll),
+            style: context.textTheme.labelLarge?.copyWith(
+              color: context.colorScheme.onPrimaryContainer,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],

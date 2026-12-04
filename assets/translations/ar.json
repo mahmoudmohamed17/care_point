@@ -203,7 +203,7 @@
     "fullName": "الاسم الكامل",
     "fullNameHint": "أدخل اسمك الكامل",
     "phone": "رقم الهاتف",
-    "phoneHint": "01X XXXX XXXX",
+    "phoneHint": "أدخل رقم هاتفك",
     "showPassword": "إظهار كلمة المرور",
     "hidePassword": "إخفاء كلمة المرور",
     "forgotPassword": "هل نسيت كلمة المرور؟",

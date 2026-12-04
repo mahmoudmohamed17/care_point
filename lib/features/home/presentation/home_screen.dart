@@ -1,7 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/cubits/app_flow_cubit.dart';
 import '../../../core/utils/app_assets.dart';
 import '../../../core/utils/app_strings.dart';
 import '../../../core/widgets/custom_text_field.dart';
@@ -17,28 +19,29 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
+        child: ListView(
           padding: const EdgeInsets.all(12.0),
-          child: ListView(
-            children: [
-              const HomeAppBar(),
-              24.verticalSpace,
-              CustomTextField(
-                hint: AppStrings.homeSearchHint,
-                prefixIcon: SvgPicture.asset(
-                  AppIcons.searchLight,
-                  height: 20.h,
-                  width: 20.w,
-                ),
+          children: [
+            GestureDetector(
+              onTap: context.read<AppFlowCubit>().navigateToAuth,
+              child: const HomeAppBar(),
+            ),
+            24.verticalSpace,
+            CustomTextField(
+              hint: AppStrings.homeSearchHint,
+              prefixIcon: SvgPicture.asset(
+                AppIcons.searchLight,
+                height: 20.h,
+                width: 20.w,
               ),
-              24.verticalSpace,
-              const SpecialtiesList(),
-              24.verticalSpace,
-              const UpcomingAppointments(),
-              24.verticalSpace,
-              const TopDoctorsList(),
-            ],
-          ),
+            ),
+            24.verticalSpace,
+            const SpecialtiesList(),
+            24.verticalSpace,
+            const UpcomingAppointments(),
+            24.verticalSpace,
+            const TopDoctorsList(),
+          ],
         ),
       ),
     );

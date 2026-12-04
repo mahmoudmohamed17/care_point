@@ -19,6 +19,7 @@ class LoginForm extends StatefulWidget {
 }
 
 class _LoginFormState extends State<LoginForm> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final TextEditingController _email = TextEditingController();
   late final TextEditingController _password = TextEditingController();
 
@@ -31,36 +32,40 @@ class _LoginFormState extends State<LoginForm> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      spacing: 12,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        CustomTextFormField(
-          controller: _email,
-          label: AppStrings.authEmail,
-          prefixIcon: const Icon(Icons.email_outlined),
-          hint: AppStrings.authEmailHint,
-          textInputAction: TextInputAction.next,
-        ),
-        CustomPasswordFormField(
-          controller: _password,
-          label: AppStrings.authPassword,
-          hint: AppStrings.authPasswordHint,
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: CustomTextButton(
-            onPressed: () {},
-            text: AppStrings.authForgotPassword,
-            fontColor: context.colorScheme.onPrimaryContainer,
+    return Form(
+      key: _formKey,
+      autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+      child: Column(
+        spacing: 12,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CustomTextFormField(
+            controller: _email,
+            label: AppStrings.authEmail,
+            prefixIcon: const Icon(Icons.email_outlined),
+            hint: AppStrings.authEmailHint,
+            textInputAction: TextInputAction.next,
           ),
-        ),
-        CustomElevatedButton(
-          text: AppStrings.authLoginButton,
-          onPressed: context.read<AppFlowCubit>().navigateToMainShell,
-          width: double.infinity,
-        ),
-      ],
+          CustomPasswordFormField(
+            controller: _password,
+            label: AppStrings.authPassword,
+            hint: AppStrings.authPasswordHint,
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: CustomTextButton(
+              onPressed: () {},
+              text: AppStrings.authForgotPassword,
+              fontColor: context.colorScheme.onPrimaryContainer,
+            ),
+          ),
+          CustomElevatedButton(
+            text: AppStrings.authLoginButton,
+            onPressed: context.read<AppFlowCubit>().navigateToMainShell,
+            width: double.infinity,
+          ),
+        ],
+      ),
     );
   }
 }
