@@ -30,29 +30,30 @@ import '../services/supabase/supabase_auth_service.dart' as _i917;
 import '../services/supabase/supabase_database_service.dart' as _i480;
 import '../services/supabase/supabase_storage_service.dart' as _i208;
 import '../utils/shared_prefs_helper.dart' as _i964;
-import 'modules.dart' as _i738;
+import 'get_it_modules.dart' as _i320;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
-  Future<_i174.GetIt> init({
+  _i174.GetIt init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) async {
+  }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    final modules = _$Modules();
+    final getItModules = _$GetItModules();
     gh.singleton<_i49.AppFlowCubit>(() => _i49.AppFlowCubit());
     gh.singleton<_i525.ThemeCubit>(() => _i525.ThemeCubit());
-    await gh.singletonAsync<_i460.SharedPreferences>(
-      () => modules.sharedPreferences,
-      preResolve: true,
+    gh.lazySingletonAsync<_i460.SharedPreferences>(
+      () => getItModules.sharedPreferences,
     );
-    gh.lazySingleton<_i558.FlutterSecureStorage>(() => modules.secureStorage);
-    gh.lazySingleton<_i454.SupabaseClient>(() => modules.supabaseClient);
+    gh.lazySingleton<_i558.FlutterSecureStorage>(
+      () => getItModules.secureStorage,
+    );
+    gh.lazySingleton<_i454.SupabaseClient>(() => getItModules.supabaseClient);
     gh.lazySingleton<_i161.InternetConnection>(
-      () => modules.internetConnection,
+      () => getItModules.internetConnection,
     );
     gh.lazySingleton<_i361.Dio>(
-      () => modules.plainDio(),
+      () => getItModules.plainDio(),
       instanceName: 'refreshDio',
     );
     gh.lazySingleton<_i839.TokenStorage>(
@@ -67,14 +68,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i208.SupabaseStorageService>(
       () => _i208.SupabaseStorageService(gh<_i454.SupabaseClient>()),
     );
-    gh.lazySingleton<_i964.SharedPrefsHelper>(
-      () => _i964.SharedPrefsHelper(gh<_i460.SharedPreferences>()),
+    gh.lazySingletonAsync<_i964.SharedPrefsHelper>(
+      () async =>
+          _i964.SharedPrefsHelper(await getAsync<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i492.NetworkInfo>(
       () => _i492.NetworkInfoImpl(gh<_i161.InternetConnection>()),
     );
     gh.lazySingleton<_i361.Dio>(
-      () => modules.authorizedDio(
+      () => getItModules.authorizedDio(
         gh<_i839.TokenStorage>(),
         gh<_i361.Dio>(instanceName: 'refreshDio'),
       ),
@@ -93,4 +95,4 @@ extension GetItInjectableX on _i174.GetIt {
   }
 }
 
-class _$Modules extends _i738.Modules {}
+class _$GetItModules extends _i320.GetItModules {}

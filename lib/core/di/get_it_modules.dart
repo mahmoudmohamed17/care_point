@@ -10,9 +10,8 @@ import '../../config/cache/token_storage.dart';
 import '../../config/network/dio_factory.dart';
 
 @module
-abstract class Modules {
-  @preResolve
-  @singleton
+abstract class GetItModules {
+  @lazySingleton
   Future<SharedPreferences> get sharedPreferences => SharedPreferences.getInstance();
   
   @lazySingleton

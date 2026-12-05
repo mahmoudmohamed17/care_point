@@ -21,7 +21,9 @@ class _SignupFormState extends State<SignupForm> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final TextEditingController _name = TextEditingController();
   late final TextEditingController _email = TextEditingController();
-  late final PhoneController _phone = PhoneController();
+  late final PhoneController _phone = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.EG, nsn: '+20 10XXXXXXXX'),
+  );
   late final TextEditingController _password = TextEditingController();
 
   @override

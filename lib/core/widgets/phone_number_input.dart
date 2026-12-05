@@ -26,13 +26,7 @@ class PhoneNumberInput extends StatelessWidget {
           controller: controller,
           countrySelectorNavigator: const CountrySelectorNavigator.dialog(),
           validator: PhoneValidator.required(context),
-          initialValue: const PhoneNumber(
-            isoCode: IsoCode.EG,
-            nsn: '+20 10XXXXXXXX',
-          ),
-          decoration: InputDecoration(
-            hintText: context.tr(AppStrings.authPhoneHint),
-          ),
+          decoration: InputDecoration(hintText: context.tr(AppStrings.authPhoneHint)),
           countryButtonStyle: const CountryButtonStyle(flagSize: 16),
         ),
       ],
