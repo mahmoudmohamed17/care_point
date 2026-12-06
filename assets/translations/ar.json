@@ -107,7 +107,7 @@
     "invalidEmail": "أدخل بريدًا إلكترونيًا صالحًا",
     "invalidPhone": "أدخل رقم هاتف صالحًا",
     "invalidName": "أدخل اسمك الكامل",
-    "passwordTooShort": "يجب ألا تقل كلمة المرور عن {min} أحرف",
+    "passwordTooShort": "يجب ألا تقل كلمة المرور عن 8 أحرف",
     "passwordWeak": "استخدم حروفًا وأرقامًا لكلمة مرور أقوى",
     "passwordsDontMatch": "كلمتا المرور غير متطابقتين",
     "notesTooLong": "يجب ألا تتجاوز الملاحظات {max} حرفًا",

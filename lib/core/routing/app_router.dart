@@ -6,6 +6,7 @@ import '../../config/network/connectivity_cubit.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/signup_screen.dart';
 import '../../features/doctor_details/presentation/doctor_details_screen.dart';
+import '../../features/main_shell/doctor_main_shell.dart';
 import '../../features/main_shell/main_shell.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/splash/splash_screen.dart';
@@ -54,6 +55,10 @@ class AppRouter {
         _route(
           AppRoutes.mainShell,
           builder: (context, state) => const MainShell(),
+        ),
+        _route(
+          AppRoutes.doctorMainShell,
+          builder: (context, state) => const DoctorMainShell(),
         ),
         _route(
           AppRoutes.doctorDetails,

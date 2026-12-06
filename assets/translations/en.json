@@ -107,7 +107,7 @@
     "invalidEmail": "Enter a valid email address",
     "invalidPhone": "Enter a valid phone number",
     "invalidName": "Enter your full name",
-    "passwordTooShort": "Password must be at least {min} characters",
+    "passwordTooShort": "Password must be at least 8 characters",
     "passwordWeak": "Use letters and numbers for a stronger password",
     "passwordsDontMatch": "Passwords do not match",
     "notesTooLong": "Notes cannot exceed {max} characters",

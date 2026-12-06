@@ -25,7 +25,10 @@ class PhoneNumberInput extends StatelessWidget {
         PhoneFormField(
           controller: controller,
           countrySelectorNavigator: const CountrySelectorNavigator.dialog(),
-          validator: PhoneValidator.required(context),
+          validator: PhoneValidator.valid(
+            context,
+            errorText: context.tr(AppStrings.validationInvalidPhone),
+          ),
           decoration: InputDecoration(hintText: context.tr(AppStrings.authPhoneHint)),
           countryButtonStyle: const CountryButtonStyle(flagSize: 16),
         ),

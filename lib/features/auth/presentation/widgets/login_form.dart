@@ -34,7 +34,7 @@ class _LoginFormState extends State<LoginForm> {
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Column(
         spacing: 12,
         mainAxisSize: MainAxisSize.min,
@@ -61,7 +61,7 @@ class _LoginFormState extends State<LoginForm> {
           ),
           CustomElevatedButton(
             text: AppStrings.authLoginButton,
-            onPressed: context.read<AppFlowCubit>().navigateToMainShell,
+            onPressed: context.read<AppFlowCubit>().navigateToAuthenticated,
             width: double.infinity,
           ),
         ],

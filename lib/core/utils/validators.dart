@@ -3,8 +3,8 @@ import 'app_strings.dart';
 /// Every method returns a translation KEY (or null when valid).
 /// Translate at the call site: `Validators.validateEmail(v)?.tr()`
 abstract final class Validators {
-  static const int minPasswordLength = 8;
-  static const int minNameLength = 2;
+  static const int _minPasswordLength = 8;
+  static const int _minNameLength = 3;
 
   static final RegExp _emailRegex = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
@@ -21,7 +21,7 @@ abstract final class Validators {
   }
 
   static String? validateEmail(String? value) {
-    final requiredError = validateRequired(value);
+    final String? requiredError = validateRequired(value);
     if (requiredError != null) return requiredError;
 
     if (!_emailRegex.hasMatch(value!.trim())) {
@@ -35,7 +35,7 @@ abstract final class Validators {
   static String? validatePassword(String? value) {
     if (value == null || value.isEmpty) return AppStrings.validationRequired;
 
-    if (value.length < minPasswordLength) {
+    if (value.length < _minPasswordLength) {
       return AppStrings.validationPasswordTooShort;
     }
     return null;
@@ -50,7 +50,7 @@ abstract final class Validators {
 
   /// Optional leading `+`, 10 to 15 digits. Accepts Arabic-Indic digits.
   static String? validatePhone(String? value) {
-    final requiredError = validateRequired(value);
+    final String? requiredError = validateRequired(value);
     if (requiredError != null) return requiredError;
 
     final normalized = toWesternDigits(value!).replaceAll(RegExp(r'[\s\-()]'), '');
@@ -61,10 +61,10 @@ abstract final class Validators {
   }
 
   static String? validateName(String? value) {
-    final requiredError = validateRequired(value);
+    final String? requiredError = validateRequired(value);
     if (requiredError != null) return requiredError;
 
-    if (value!.trim().length < minNameLength) {
+    if (value!.trim().length < _minNameLength) {
       return AppStrings.validationInvalidName;
     }
     return null;
@@ -72,8 +72,8 @@ abstract final class Validators {
 
   /// Public so you can normalize the phone before saving it to Supabase.
   static String toWesternDigits(String input) {
-    const arabicIndic = '٠١٢٣٤٥٦٧٨٩';
-    var result = input;
+    const String arabicIndic = '٠١٢٣٤٥٦٧٨٩';
+    String result = input;
     for (var i = 0; i < arabicIndic.length; i++) {
       result = result.replaceAll(arabicIndic[i], '$i');
     }

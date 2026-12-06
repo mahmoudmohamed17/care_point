@@ -6,9 +6,10 @@ import 'app_flow_state.dart';
 
 @Singleton()
 class AppFlowCubit extends HydratedCubit<AppFlowState> {
-  AppFlowCubit() : super(AppFlowState.splash);
+  AppFlowCubit() : super(const AppFlowState.splash());
 
   static const String _stateKey = 'flow_state';
+  static const String _roleKey = 'user_role';
 
   static const Set<String> _authRoutes = {
     AppRoutes.login,
@@ -16,51 +17,92 @@ class AppFlowCubit extends HydratedCubit<AppFlowState> {
     AppRoutes.forgotPassword,
   };
 
-  /// Resolves redirection logic based on current `AppFlowState` and `currentPath`.
+  static const Set<String> _patientOnlyRoutes = {
+    AppRoutes.mainShell,
+    AppRoutes.doctorDetails,
+  };
+
+  static const Set<String> _doctorOnlyRoutes = {
+    AppRoutes.doctorMainShell,
+  };
+
+  String _homeRouteForRole(UserRole? role) => switch (role) {
+    UserRole.doctor => AppRoutes.doctorMainShell,
+    UserRole.patient || null => AppRoutes.mainShell,
+  };
+
+  /// Resolves redirection logic based on current [AppFlowState] and [currentPath].
   ///
-  /// Covers all flow scenarios:
+  /// Covers all flow and role scenarios:
   /// - Splash screen: returns `null` so splash animations/initialization can finish.
-  /// - [AppFlowState.onboarding]: guards all other routes and redirects to onboarding.
-  /// - [AppFlowState.auth]: guards non-auth routes and redirects to login (allows login, signup, forgetPassword).
-  /// - [AppFlowState.mainShell]: guards onboarding and auth routes and redirects to main shell.
-  @Deprecated('Don\'t use it anymore.')
+  /// - [AppFlowStatus.onboarding]: guards all other routes and redirects to onboarding.
+  /// - [AppFlowStatus.auth]: guards non-auth routes and redirects to login.
+  /// - [AppFlowStatus.authenticated]: guards onboarding/auth routes and cross-role routes,
+  ///   redirecting each user to their role-specific home shell.
   String? resolveRedirect(String currentPath) {
-    return switch (state) {
+    return switch (state.status) {
       // Initial launch: allow onboarding after splash; guard other routes back to splash.
-      AppFlowState.splash when currentPath == AppRoutes.splash => null,
+      AppFlowStatus.splash when currentPath == AppRoutes.splash => null,
 
-      // Guard: onboarding not done → always land on onboarding.
-      AppFlowState.onboarding when currentPath != AppRoutes.onboarding => AppRoutes.onboarding,
+      // Guard: onboarding not done -> always land on onboarding.
+      AppFlowStatus.onboarding when currentPath != AppRoutes.onboarding => AppRoutes.onboarding,
 
-      // Guard: unauthenticated → only allow auth routes, otherwise redirect to login.
-      AppFlowState.auth when !_authRoutes.contains(currentPath) => AppRoutes.login,
+      // Guard: unauthenticated -> only allow auth routes, otherwise redirect to login.
+      AppFlowStatus.auth when !_authRoutes.contains(currentPath) => AppRoutes.login,
 
-      // Guard: authenticated/onboarding done → never show onboarding or auth routes again.
-      AppFlowState.mainShell when currentPath == AppRoutes.onboarding || _authRoutes.contains(currentPath) =>
-        AppRoutes.mainShell,
+      // Guard: authenticated -> redirect away from onboarding/auth and enforce role boundaries.
+      AppFlowStatus.authenticated => _resolveAuthenticatedRedirect(currentPath),
 
       // No redirect needed.
       _ => null,
     };
   }
 
-  void navigateToMainShell() => emit(AppFlowState.mainShell);
+  String? _resolveAuthenticatedRedirect(String currentPath) {
+    final String homeRoute = _homeRouteForRole(state.role);
 
-  void navigateToAuth() => emit(AppFlowState.auth);
+    if (currentPath == AppRoutes.splash || currentPath == AppRoutes.onboarding || _authRoutes.contains(currentPath)) {
+      return homeRoute;
+    }
+
+    if (state.role == UserRole.patient && _doctorOnlyRoutes.contains(currentPath)) {
+      return AppRoutes.mainShell;
+    }
+
+    if (state.role == UserRole.doctor && _patientOnlyRoutes.contains(currentPath)) {
+      return AppRoutes.doctorMainShell;
+    }
+
+    return null;
+  }
+
+  void navigateToAuthenticated({UserRole role = UserRole.patient}) => emit(AppFlowState.authenticated(role));
+
+  void navigateToAuth() => emit(const AppFlowState.auth());
 
   @override
   AppFlowState? fromJson(Map<String, dynamic> json) {
     try {
-      final stateName = json[_stateKey] as String?;
-      if (stateName != null) {
-        return AppFlowState.values.byName(stateName);
+      final String? stateName = json[_stateKey] as String?;
+      if (stateName == null) return null;
+
+      final AppFlowStatus status = AppFlowStatus.values.byName(stateName);
+      final String? roleName = json[_roleKey] as String?;
+      final UserRole? role = roleName != null ? UserRole.values.byName(roleName) : null;
+
+      if (status == AppFlowStatus.authenticated) {
+        return AppFlowState.authenticated(role ?? UserRole.patient);
       }
+      return AppFlowState(status: status, role: role);
     } catch (_) {}
     return null;
   }
 
   @override
   Map<String, dynamic>? toJson(AppFlowState state) {
-    return {_stateKey: state.name};
+    return {
+      _stateKey: state.status.name,
+      _roleKey: state.role?.name,
+    };
   }
 }
