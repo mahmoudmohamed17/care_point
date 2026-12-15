@@ -11,8 +11,9 @@ class CustomTextButton extends StatelessWidget {
   final double? width;
   final double? height;
   final IconAlignment? iconAlignment;
+  final EdgeInsets? padding;
 
-  const CustomTextButton({
+  const new({
     super.key,
     required this.text,
     this.onPressed,
@@ -21,6 +22,7 @@ class CustomTextButton extends StatelessWidget {
     this.width,
     this.height,
     this.iconAlignment = IconAlignment.start,
+    this.padding,
   });
 
   @override
@@ -31,6 +33,7 @@ class CustomTextButton extends StatelessWidget {
       child: TextButton.icon(
         style: context.theme.textButtonTheme.style?.copyWith(
           foregroundColor: WidgetStatePropertyAll(fontColor),
+          padding: WidgetStatePropertyAll(padding),
         ),
         onPressed: onPressed,
         label: Text(context.tr(text)),

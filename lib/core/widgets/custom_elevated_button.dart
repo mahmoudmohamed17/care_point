@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../utils/extensions.dart';
@@ -8,22 +7,24 @@ class CustomElevatedButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final Widget? icon;
-  final double borderRadius;
-  final double width;
-  final double height;
+  final OutlinedBorder? outlinedBorder;
+  final double? width;
+  final double? height;
   final IconAlignment? iconAlignment;
-  final WidgetStateProperty<Color?>? backgroundColor;
+  final Color? backgroundColor;
+  final EdgeInsets? padding;
 
-  const CustomElevatedButton({
+  const new({
     super.key,
     required this.text,
     this.onPressed,
-    this.borderRadius = 16,
+    this.outlinedBorder,
     this.icon,
-    this.width = 100,
-    this.height = 56,
+    this.width,
+    this.height,
     this.iconAlignment = IconAlignment.start,
     this.backgroundColor,
+    this.padding,
   });
 
   @override
@@ -34,15 +35,12 @@ class CustomElevatedButton extends StatelessWidget {
       child: ElevatedButton.icon(
         onPressed: onPressed,
         style: context.theme.elevatedButtonTheme.style?.copyWith(
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(borderRadius.r),
-            ),
-          ),
-          backgroundColor: backgroundColor,
+          shape: WidgetStatePropertyAll(outlinedBorder),
+          backgroundColor: WidgetStatePropertyAll(backgroundColor),
+          padding: WidgetStatePropertyAll(padding),
         ),
-        icon: icon,
         label: Text(context.tr(text)),
+        icon: icon,
         iconAlignment: iconAlignment,
       ),
     );

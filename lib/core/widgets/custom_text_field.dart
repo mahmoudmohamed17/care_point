@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,6 +22,7 @@ class CustomTextField extends StatelessWidget {
   final VoidCallback? onTap;
   final bool canRequestFocus;
   final Color? fillColor;
+  final List<TextInputFormatter>? inputFormatters;
 
   const CustomTextField({
     super.key,
@@ -40,6 +42,7 @@ class CustomTextField extends StatelessWidget {
     this.onTap,
     this.canRequestFocus = true,
     this.fillColor,
+    this.inputFormatters,
   });
 
   @override
@@ -64,6 +67,7 @@ class CustomTextField extends StatelessWidget {
           onChanged: onChanged,
           textInputAction: textInputAction,
           focusNode: focusNode,
+          inputFormatters: inputFormatters,
           onTap: onTap,
           style: textTheme.bodyMedium,
           decoration: InputDecoration(

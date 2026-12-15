@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,6 +27,8 @@ class CustomTextFormField extends StatelessWidget {
   final bool canRequestFocus;
   final String? initialValue;
   final Color? fillColor;
+  final AutovalidateMode autovalidateMode;
+  final List<TextInputFormatter>? inputFormatters;
 
   const CustomTextFormField({
     super.key,
@@ -48,6 +51,8 @@ class CustomTextFormField extends StatelessWidget {
     this.canRequestFocus = true,
     this.initialValue,
     this.fillColor,
+    this.autovalidateMode = AutovalidateMode.onUserInteraction,
+    this.inputFormatters,
   });
 
   @override
@@ -69,8 +74,10 @@ class CustomTextFormField extends StatelessWidget {
           maxLines: maxLines,
           enabled: enabled,
           readOnly: readOnly,
+          autovalidateMode: autovalidateMode,
           canRequestFocus: canRequestFocus,
           onChanged: onChanged,
+          inputFormatters: inputFormatters,
           textInputAction: textInputAction,
           focusNode: focusNode,
           onFieldSubmitted: onFieldSubmitted,

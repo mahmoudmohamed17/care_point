@@ -2,7 +2,7 @@ import 'app_strings.dart';
 
 /// Every method returns a translation KEY (or null when valid).
 /// Translate at the call site: `Validators.validateEmail(v)?.tr()`
-abstract final class Validators {
+abstract final class AppValidators {
   static const int _minPasswordLength = 8;
   static const int _minNameLength = 3;
 

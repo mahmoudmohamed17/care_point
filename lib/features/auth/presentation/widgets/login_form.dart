@@ -20,6 +20,7 @@ class LoginForm extends StatefulWidget {
 
 class _LoginFormState extends State<LoginForm> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   late final TextEditingController _email = TextEditingController();
   late final TextEditingController _password = TextEditingController();
 
@@ -34,7 +35,6 @@ class _LoginFormState extends State<LoginForm> {
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Column(
         spacing: 12,
         mainAxisSize: MainAxisSize.min,
@@ -50,6 +50,7 @@ class _LoginFormState extends State<LoginForm> {
             controller: _password,
             label: AppStrings.authPassword,
             hint: AppStrings.authPasswordHint,
+            textInputAction: TextInputAction.done,
           ),
           Align(
             alignment: AlignmentDirectional.centerEnd,

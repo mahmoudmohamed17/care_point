@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +13,8 @@ class CustomPasswordFormField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final FocusNode? focusNode;
   final ValueChanged<String>? onFieldSubmitted;
+  final AutovalidateMode autovalidateMode;
+  final List<TextInputFormatter>? inputFormatters;
 
   const new({
     super.key,
@@ -24,6 +27,8 @@ class CustomPasswordFormField extends StatefulWidget {
     this.textInputAction,
     this.focusNode,
     this.onFieldSubmitted,
+    this.autovalidateMode = AutovalidateMode.onUserInteraction,
+    this.inputFormatters,
   });
 
   @override
@@ -54,31 +59,38 @@ class _CustomPasswordFormFieldState extends State<CustomPasswordFormField> {
         if (widget.label != null) ...[
           Text(context.tr(widget.label!), style: textTheme.titleMedium),
         ],
-        TextFormField(
-          controller: widget.controller,
-          validator: widget.validator,
-          onChanged: widget.onChanged,
-          enabled: widget.enabled,
-          obscureText: _obscureText.value,
-          textInputAction: widget.textInputAction,
-          focusNode: widget.focusNode,
-          onFieldSubmitted: widget.onFieldSubmitted,
-          style: textTheme.bodyMedium,
-          decoration: InputDecoration(
-            hintText: context.tr(widget.hint),
-            prefixIcon: const Icon(Icons.lock_outline_rounded),
-            suffixIcon: IconButton(
-              onPressed: _toggle,
-              icon: ValueListenableBuilder(
-                valueListenable: _obscureText,
-                builder: (context, value, child) {
-                  return Icon(
-                    value ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                  );
-                },
+        ValueListenableBuilder(
+          valueListenable: _obscureText,
+          builder: (context, isObscure, child) {
+            return TextFormField(
+              controller: widget.controller,
+              validator: widget.validator,
+              onChanged: widget.onChanged,
+              enabled: widget.enabled,
+              obscureText: isObscure,
+              inputFormatters: widget.inputFormatters,
+              textInputAction: widget.textInputAction,
+              focusNode: widget.focusNode,
+              onFieldSubmitted: widget.onFieldSubmitted,
+              style: textTheme.bodyMedium,
+              autovalidateMode: widget.autovalidateMode,
+              decoration: InputDecoration(
+                hintText: context.tr(widget.hint),
+                prefixIcon: const Icon(Icons.lock_outline_rounded),
+                suffixIcon: IconButton(
+                  onPressed: _toggle,
+                  icon: ValueListenableBuilder(
+                    valueListenable: _obscureText,
+                    builder: (context, value, child) {
+                      return Icon(
+                        value ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                      );
+                    },
+                  ),
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ],
     );

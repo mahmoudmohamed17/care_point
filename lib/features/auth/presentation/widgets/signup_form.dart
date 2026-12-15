@@ -6,7 +6,7 @@ import 'package:phone_form_field/phone_form_field.dart';
 
 import '../../../../core/cubits/app_flow_cubit.dart';
 import '../../../../core/utils/app_strings.dart';
-import '../../../../core/utils/validators.dart';
+import '../../../../core/utils/app_validators.dart';
 import '../../../../core/widgets/custom_elevated_button.dart';
 import '../../../../core/widgets/custom_password_form_field.dart';
 import '../../../../core/widgets/custom_text_form_field.dart';
@@ -21,6 +21,7 @@ class SignupForm extends StatefulWidget {
 
 class _SignupFormState extends State<SignupForm> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   late final TextEditingController _name = TextEditingController();
   late final TextEditingController _email = TextEditingController();
   late final PhoneController _phone = PhoneController(
@@ -41,7 +42,6 @@ class _SignupFormState extends State<SignupForm> {
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Column(
         spacing: 12,
         mainAxisSize: MainAxisSize.min,
@@ -52,7 +52,7 @@ class _SignupFormState extends State<SignupForm> {
             prefixIcon: const Icon(Icons.person_outline),
             hint: AppStrings.authFullNameHint,
             textInputAction: TextInputAction.next,
-            validator: (value) => Validators.validateName(value)?.tr(),
+            validator: (value) => AppValidators.validateName(value)?.tr(),
           ),
           PhoneNumberInput(controller: _phone),
           CustomTextFormField(
@@ -61,13 +61,13 @@ class _SignupFormState extends State<SignupForm> {
             prefixIcon: const Icon(Icons.email_outlined),
             hint: AppStrings.authEmailHint,
             textInputAction: TextInputAction.next,
-            validator: (value) => Validators.validateEmail(value)?.tr(),
+            validator: (value) => AppValidators.validateEmail(value)?.tr(),
           ),
           CustomPasswordFormField(
             controller: _password,
             label: AppStrings.authPassword,
             hint: AppStrings.authPasswordHint,
-            validator: (value) => Validators.validatePassword(value)?.tr(),
+            validator: (value) => AppValidators.validatePassword(value)?.tr(),
           ),
           12.verticalSpace,
           CustomElevatedButton(
